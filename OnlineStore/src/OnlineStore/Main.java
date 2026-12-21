@@ -30,8 +30,7 @@ public class Main {
 
         System.out.println("--- After update (Customer) ---");
         System.out.println(customer1.getFullName() + " | Balance: " + customer1.getBalance() + " | VIP: " + customer1.isVip());
-
-        // 4. Test non-static methods
+        
         double discounted = laptop.calculateDiscountedPrice(10.0);
         System.out.println("\nLaptop with 10% discount: " + discounted);
         System.out.println("Can customer afford it? " + customer1.canAfford(discounted));
@@ -43,7 +42,6 @@ public class Main {
         order1.markAsPaid();
         System.out.println("Order #" + order1.getOrderId() + " status after payment: " + order1.getOrderStatus());
 
-        // 5. Array of 3 Product objects and loop
         Product[] products = {laptop, mouse, customProduct};
         System.out.println("\n--- Product List ---");
         for (Product p : products) {
@@ -55,7 +53,6 @@ public class Main {
             );
         }
 
-        // 6. Static method called via class name
         System.out.println("\nTotal products created: " + Product.getTotalProducts());
 
         scanner.close();
