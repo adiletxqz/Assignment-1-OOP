@@ -3,12 +3,12 @@ package OnlineStore;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args){
+    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
         Product laptop = new Product("Laptop", 450000.0, 5, true);
-        Product  mouse = new Product("Wirelles Mouse", 12000.0, 15, true);
-        Customer customer1 = new Customer("Bekzat Emenbayev", "beka@example.com", 500000.0, true);
+        Product mouse = new Product("Wireless Mouse", 12000.0, 15, true);
+        Customer customer1 = new Customer("Aliya Serik", "aliya@example.com", 500000.0, true);
         Order order1 = new Order(101, "Laptop", 1, 450000.0, false);
 
         Product customProduct = new Product();
@@ -22,25 +22,18 @@ public class Main {
         customProduct.setStockQuantity(scanner.nextInt());
         customProduct.setAvailable(customProduct.getStockQuantity() > 0);
 
-        System.out.println("n--- Before update (Customer) ---");
-        System.out.println(customer1.getFullName() + "Balance: " + customer1.getBalance());
-
         customer1.deposit(75000.0);
-        customer1.setVip(true);
-
-        System.out.println("--- After update (Customer) ---");
-        System.out.println(customer1.getFullName() + " | Balance: " + customer1.getBalance() + " | VIP: " + customer1.isVip());
-        
         double discounted = laptop.calculateDiscountedPrice(10.0);
-        System.out.println("\nLaptop with 10% discount: " + discounted);
-        System.out.println("Can customer afford it? " + customer1.canAfford(discounted));
-
-        laptop.sell(1);
-        System.out.println("Laptop stock after sale: " + laptop.getStockQuantity());
+        if (customer1.canAfford(discounted)) {
+            customer1.setBalance(customer1.getBalance() - discounted);
+            laptop.sell(1);
+            order1.markAsPaid();
+            System.out.println("Purchase successful! New balance: " + customer1.getBalance());
+        } else {
+            System.out.println("Not enough balance.");
+        }
 
         System.out.println("Order #" + order1.getOrderId() + " status: " + order1.getOrderStatus());
-        order1.markAsPaid();
-        System.out.println("Order #" + order1.getOrderId() + " status after payment: " + order1.getOrderStatus());
 
         Product[] products = {laptop, mouse, customProduct};
         System.out.println("\n--- Product List ---");
@@ -57,6 +50,4 @@ public class Main {
 
         scanner.close();
     }
-
-
 }
