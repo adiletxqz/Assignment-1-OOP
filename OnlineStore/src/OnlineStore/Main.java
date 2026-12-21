@@ -8,11 +8,17 @@ public class Main {
 
         Product laptop = new Product("Laptop", 450000.0, 5, true);
         Product mouse = new Product("Wireless Mouse", 12000.0, 15, true);
-        Customer customer1 = new Customer("Aliya Serik", "aliya@example.com", 500000.0, true);
+        Customer customer1 = new Customer("Bekzat Emenbayev", "beka@example.com", 500000.0, true);
         Order order1 = new Order(101, "Laptop", 1, 450000.0, false);
 
+        System.out.println("=== Parameterized constructors ===");
+        System.out.println(laptop.getName() + " | price: " + laptop.getPrice() + " | stock: " + laptop.getStockQuantity() + " | available: " + laptop.isAvailable());
+        System.out.println(mouse.getName() + " | price: " + mouse.getPrice() + " | stock: " + mouse.getStockQuantity() + " | available: " + mouse.isAvailable());
+        System.out.println(customer1.getFullName() + " | email: " + customer1.getEmail() + " | balance: " + customer1.getBalance() + " | vip: " + customer1.isVip());
+        System.out.println("Order #" + order1.getOrderId() + " | " + order1.getProductName() + " x" + order1.getQuantity() + " | total: " + order1.getTotalPrice() + " | " + order1.getOrderStatus());
+
         Product customProduct = new Product();
-        System.out.print("Enter product name: ");
+        System.out.print("\nEnter product name: ");
         customProduct.setName(scanner.nextLine());
 
         System.out.print("Enter product price: ");
